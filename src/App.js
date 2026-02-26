@@ -1,23 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import RepetitionExercise from "./components/RepetitionExercise";
+import DurationExercise from "./components/DurationExercise";
+import "./App.css";
 
 function App() {
+
+  const [selectedExercise, setSelectedExercise] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      {selectedExercise ? (
+
+        selectedExercise.type === "repetition" ? (
+          <RepetitionExercise 
+            name={selectedExercise.name} 
+            setMenu={() => setSelectedExercise(null)} 
+          />
+        ) : (
+          <DurationExercise 
+            name={selectedExercise.name} 
+            setMenu={() => setSelectedExercise(null)} 
+          />
+        )
+      ) : (
+
+        <>
+          <h1 className="main-title">Daily Exercises</h1>
+          <div className="menu-list">
+            <button className="start-btn" onClick={() => setSelectedExercise({name: "Push Ups", type: "repetition"})}>Push Ups</button>
+            <button className="start-btn" onClick={() => setSelectedExercise({name: "Running", type: "duration"})}>Running</button>
+            <button className="start-btn" onClick={() => setSelectedExercise({name: "Plank", type: "repetition"})}>Plank</button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

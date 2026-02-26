@@ -1,38 +1,46 @@
-.App {
-  text-align: center;
+body { font-family: 'Arial', sans-serif; background-color: #fff; display: flex; justify-content: center; }
+.app-container { width: 375px; padding: 20px; text-align: center; }
+
+.main-title, .exercise-title { 
+  color: #ff85a2; 
+  -webkit-text-stroke: 1px #8edbe9; 
+  font-style: italic;
+  font-size: 2.5rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.menu-card {
+  border: 3px solid #b2e8f3;
+  border-radius: 25px;
+  padding: 20px;
+  margin-bottom: 20px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-around;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.start-btn {
+  background-color: #e95d8b;
   color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: bold;
 }
 
-.App-link {
-  color: #61dafb;
+
+.count-display, .timer-display {
+  font-size: 5rem;
+  color: #e95d8b;
+  font-weight: bold;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.circle-btn {
+  background-color: #b2e8f3;
+  color: #e95d8b;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 2rem;
 }
